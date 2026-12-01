@@ -1,0 +1,38 @@
+name: Advanced numerical study
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/advanced_analysis.py"
+      - "language_dynamics/stability.py"
+      - ".github/workflows/advanced.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m scripts.advanced_analysis --output runs/advanced
+      - name: Publish verified scientific results
+        run: |
+          cp runs/advanced/*.svg figures/
+          cp runs/advanced/*.csv results/
+          cp runs/advanced/advanced_summary.json results/
+          python -m scripts.advanced_analysis --output runs/check --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add figures
+          git add -f results/phase_grid.csv results/exponent_sensitivity.csv results/mobility_spectrum.csv results/rk4_convergence.csv results/education_sensitivity.csv results/spatial_trajectories.csv results/advanced_summary.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish verified stability and sensitivity experiments"
+          git push origin HEAD:main
