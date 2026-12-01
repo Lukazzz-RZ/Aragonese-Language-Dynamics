@@ -106,6 +106,18 @@ python -m scripts.uncertainty_analysis --samples 128 --seed 2026 --output runs/u
 
 It exports all sampled inputs and 100-year endpoints, conditional percentiles, marginal Pearson correlations and scatter plots. The independent uniform ranges are illustrative assumptions, **not fitted probability distributions**. The resulting percentile range describes model sensitivity under these assumptions, not statistical confidence in future language use. The [workflow](.github/workflows/uncertainty.yml) produces downloadable results.
 
+### Recorded uncertainty results
+
+[CI run 46707939859](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/runs/46707939859), 128 scenarios, seed 2026, 100 years:
+
+| Conditional endpoint statistic | Bilingual fraction |
+| --- | ---: |
+| 5th percentile | 1.86% |
+| Median | 7.96% |
+| 95th percentile | 14.98% |
+
+Pearson correlations with the endpoint are +0.884 for policy acquisition, +0.272 for social transmission, −0.243 for the nonlinear exponent and −0.153 for the mobility multiplier. These are sample correlations under the stated independent uniform ranges, not causal effect estimates or confidence intervals.
+
 ## Mathematical framework
 
 Each region contains non-speakers $M_i$ and bilingual speakers $B_i$. The local acquisition rate is
