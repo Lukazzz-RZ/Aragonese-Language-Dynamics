@@ -1,5 +1,5 @@
 name: Numerical checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,3 +14,21 @@ jobs:
       - run: python -m language_dynamics --model age --years 5 --output results/age
       - run: test -s results/regional/scenarios.svg && test -s results/age/trajectories.csv
       - run: python -m scripts.reproduce_results --output runs/publication --check
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish stable edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo 'Stable edition already published'
+          else
+            gh release create v1.0.0 --target "$GITHUB_SHA" --title 'v1.0.0 — numerical modelling edition' --notes 'Regional and age-structured dynamical systems, nine reproducible numerical scenarios, four figures, mathematical documentation and automated numerical verification.'
+          fi
