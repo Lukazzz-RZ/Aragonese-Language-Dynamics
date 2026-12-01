@@ -4,6 +4,8 @@
 
 A numerical study of language survival in Aragón, Spain, using regional demographics, language acquisition, migration networks and age-structured population dynamics. This repository is a curated implementation of the original academic study.
 
+[![Advanced study](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/advanced.yml/badge.svg)](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/advanced.yml)
+[![Geographic maps](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/geographic.yml/badge.svg)](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/geographic.yml)
 [![Numerical checks](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/tests.yml/badge.svg)](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/tests.yml)
 
 ## Representative results
@@ -40,6 +42,21 @@ All scenarios use $\sigma=0.015$ yr⁻¹, $\tau=0.26$, linear acquisition and RK
 The SIS illustration uses the positive equilibrium branch $I^*/N=1-\mu/(N\beta)$ above the threshold $\beta=\mu/N$ and the zero equilibrium below it.
 
 </details>
+
+## Geographic evolution
+
+![Geographic distribution of bilingual population at years 0, 50 and 100](figures/geographic_evolution.svg)
+
+The maps use matched administrative boundaries for all 33 comarcas and a fixed 0–100% colour scale. They depict the age-structured scenario with youth acquisition $\rho=0.03$ yr⁻¹, social transmission $\sigma=0.015$ yr⁻¹ and adult migration.
+
+<details>
+<summary>Animated geographic evolution (21 frames, years 0–100)</summary>
+
+![Animated regional bilingual population](figures/geographic_evolution.gif)
+
+</details>
+
+Boundary source: Instituto Geográfico de Aragón (IGEAR), official WFS layer `VISOR2D:v101d_comarcas`; geometries simplified for visualisation. See [boundary documentation](data/README.md).
 
 ## Stability, bifurcations and network sensitivity
 
@@ -133,6 +150,15 @@ python -m scripts.advanced_analysis --output runs/advanced --check
 ```
 
 This regenerates the seven advanced plots and verifies the numerical tables. The parameter sweep integrates all 441 scenarios in a vectorized RK4 batch; the central grid point is independently checked using the scalar scenario interface with a finer step.
+
+### Reproduce the geographic figures
+
+```bash
+python -m pip install -r requirements-maps.txt
+python -m scripts.geographic_analysis --geometry data/comarcas.geojson --output runs/maps
+```
+
+The map script uses the committed geographic snapshot and validates the correspondence between the numerical data and all 33 regions. To retrieve a fresh official snapshot, use `--fetch-official` instead.
 
 ## Verification
 
