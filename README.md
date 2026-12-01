@@ -72,11 +72,19 @@ From the repository root, using Python 3.11:
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m language_dynamics --model regional --rho 0 0.001 0.01 --sigma 0.015 --years 100 --output results/regional
-python -m language_dynamics --model age --rho 0.01 0.03 0.11 --years 100 --output results/age
+python -m language_dynamics --model regional --rho 0 0.001 0.01 --sigma 0.015 --years 100 --output runs/regional
+python -m language_dynamics --model age --rho 0.01 0.03 0.11 --years 100 --output runs/age
 ```
 
 Each experiment saves English-labelled SVG scenario curves and a regional CSV time series. Use `--no-migration`, `--dt` or `--exponent` (regional model) for sensitivity studies. The age implementation includes the migration terms specified in the mathematical model; `--legacy-age-mobility` reproduces their omission in the historical derivative kernels.
+
+### Reproduce the featured results
+
+```bash
+python -m scripts.reproduce_results --output runs/publication --check
+```
+
+This runs the nine published 100-year scenarios, exports the complete summary and sampled time series, redraws the four figures and compares the numerical results with the committed tables. It also checks timestep refinement from 0.2 to 0.1 years in the central age-structured scenario. The published SVGs use the same numerical traces and an editorial layout.
 
 ## Verification
 

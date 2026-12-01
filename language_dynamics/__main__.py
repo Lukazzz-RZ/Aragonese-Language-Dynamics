@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--dt", type=float, default=0.05)
     parser.add_argument("--no-migration", action="store_true")
     parser.add_argument("--legacy-age-mobility", action="store_true")
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("runs/demo"))
     args=parser.parse_args()
     if not np.isfinite([*args.rho,args.sigma,args.exponent]).all() or min([*args.rho,args.sigma])<0 or args.exponent<=0:
         parser.error("Rates must be nonnegative and exponent positive")

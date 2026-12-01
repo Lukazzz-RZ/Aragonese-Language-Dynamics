@@ -13,3 +13,4 @@ jobs:
       - run: python -m language_dynamics --model regional --years 5 --output results/regional
       - run: python -m language_dynamics --model age --years 5 --output results/age
       - run: test -s results/regional/scenarios.svg && test -s results/age/trajectories.csv
+      - run: python -m scripts.reproduce_results --output runs/publication --check
