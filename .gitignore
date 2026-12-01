@@ -2,6 +2,3 @@ __pycache__/
 *.py[cod]
 .venv/
 runs/
-results/*
-!results/trajectories.csv
-!results/summary.csv

@@ -41,6 +41,44 @@ The SIS illustration uses the positive equilibrium branch $I^*/N=1-\mu/(N\beta)$
 
 </details>
 
+## Stability, bifurcations and network sensitivity
+
+![Equilibrium and finite-time parameter sweep](figures/phase_diagram.svg)
+
+The 21 × 21 grid compares the attracting equilibrium of an isolated region with the population-weighted network outcome after 100 years. The isolated-region calculation uses a population-weighted birth rate and the same family transmission parameter as the regional scenarios.
+
+| Diagnostic | Result |
+| --- | ---: |
+| Isolated-region zero-policy invasion threshold (linear acquisition) | 0.004684 yr⁻¹ |
+| Isolated-region saddle-node threshold, exponent 1.31 and zero policy | 0.009591 yr⁻¹ |
+| Bilingual-count growth threshold, fixed-exterior network | 0.008386 yr⁻¹ |
+| Observed RK4 convergence order | 3.91 |
+
+The network threshold refers to **linearized bilingual counts**, not the long-time fraction of speakers. See the [stability derivation](docs/advanced_analysis.md) for the distinction.
+
+![Local language bifurcation](figures/language_bifurcation.svg)
+
+![Sensitivity to the social-transmission exponent](figures/exponent_sensitivity.svg)
+
+At fixed policy acquisition of 0.001 yr⁻¹ and social transmission of 0.015 yr⁻¹, the 100-year network fraction changes from 11.65% for the linear law to 7.69% for exponent 1.31, 6.55% for 1.6 and 6.07% for 2. These are model sensitivity results.
+
+<details>
+<summary>Migration spectrum, numerical convergence and spatial dynamics</summary>
+
+![Mobility spectrum](figures/mobility_spectrum.svg)
+
+![RK4 convergence](figures/rk4_convergence.svg)
+
+![School acquisition with and without adult migration](figures/education_sensitivity.svg)
+
+![Regional population trajectories](figures/spatial_evolution.svg)
+
+The spatial panel reports all 33 comarcas on a common scale for a youth acquisition rate of 0.03 yr⁻¹. The geographical units retain their original names.
+
+</details>
+
+[Parameter grid](results/phase_grid.csv) · [Exponent sensitivity](results/exponent_sensitivity.csv) · [Mobility eigenvalues](results/mobility_spectrum.csv) · [RK4 errors](results/rk4_convergence.csv) · [Education scenarios](results/education_sensitivity.csv) · [Regional trajectories](results/spatial_trajectories.csv) · [Summary](results/advanced_summary.json).
+
 ## Mathematical framework
 
 Each region contains non-speakers $M_i$ and bilingual speakers $B_i$. The local acquisition rate is
@@ -88,13 +126,21 @@ python -m scripts.reproduce_results --output runs/publication --check
 
 This runs the nine published 100-year scenarios, exports the complete summary and sampled time series, redraws the four figures and compares the numerical results with the committed tables. It also checks timestep refinement from 0.2 to 0.1 years in the central age-structured scenario. The published SVGs use the same numerical traces and an editorial layout.
 
+### Reproduce the advanced study
+
+```bash
+python -m scripts.advanced_analysis --output runs/advanced --check
+```
+
+This regenerates the seven advanced plots and verifies the numerical tables. The parameter sweep integrates all 441 scenarios in a vectorized RK4 batch; the central grid point is independently checked using the scalar scenario interface with a finer step.
+
 ## Verification
 
-The automated suite checks migration conservation, demographic balance, age transitions, the SIS equilibrium, fourth-order convergence and fixed-exterior integration on the regional inputs. See [data documentation](data/README.md) for table definitions and [historical kernels](reference/README.md) for implementation provenance.
+The automated suite checks migration conservation, demographic balance, age transitions, SIS and local equilibria, analytical stability thresholds, the count invasion operator, fourth-order convergence and fixed-exterior integration on the regional inputs. See [data documentation](data/README.md) for table definitions and [historical kernels](reference/README.md) for implementation provenance.
 
 ## Model derivations
 
-The [mathematical notes](docs/model.md) explain the SIS threshold, the isolated-region dynamics, population balance and age-structured equations.
+The [mathematical notes](docs/model.md) explain the SIS threshold, the isolated-region dynamics, population balance and age-structured equations. The [advanced analysis](docs/advanced_analysis.md) derives the local bifurcations and the network count-growth criterion.
 
 ## Citation
 
