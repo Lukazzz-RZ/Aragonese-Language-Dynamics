@@ -26,6 +26,8 @@ The panels show new numerical experiments with the regional input tables and the
 | Age-structured | 0.03 | Yes | 1.80% | 25.19% |
 | Age-structured | 0.11 | Yes | 1.80% | 41.94% |
 
+For the selected regional scenario with $\rho=0.001$, the 100-year bilingual fraction is 11.65% with migration and 17.98% without migration. In the age-structured model, increasing the youth acquisition rate from 0.01 to 0.03 yr⁻¹ increases the final total bilingual fraction from 12.45% to 25.19%. These are comparisons within the specified model and parameter choices.
+
 All scenarios use $\sigma=0.015$ yr⁻¹, $\tau=0.26$, linear acquisition and RK4 with a 0.2-year step. Percentages are population-weighted over the 33 internal regions; the exterior reservoir is excluded. [Trajectory data](results/trajectories.csv) · [Endpoint summary](results/summary.csv).
 
 <details>
@@ -89,6 +91,10 @@ This runs the nine published 100-year scenarios, exports the complete summary an
 ## Verification
 
 The automated suite checks migration conservation, demographic balance, age transitions, the SIS equilibrium, fourth-order convergence and fixed-exterior integration on the regional inputs. See [data documentation](data/README.md) for table definitions and [historical kernels](reference/README.md) for implementation provenance.
+
+## Model derivations
+
+The [mathematical notes](docs/model.md) explain the SIS threshold, the isolated-region dynamics, population balance and age-structured equations.
 
 ## Citation
 
