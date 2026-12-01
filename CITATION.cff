@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite the repository and version used."
+title: "Aragonese Language Dynamics"
+type: software
+repository-code: "https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics"
+authors:
+  - name: "Aragonese Language Dynamics project"

@@ -6,6 +6,39 @@ A numerical study of language survival in Aragón, Spain, using regional demogra
 
 [![Numerical checks](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/tests.yml/badge.svg)](https://github.com/Lukazzz-RZ/Aragonese-Language-Dynamics/actions/workflows/tests.yml)
 
+## Representative results
+
+![Regional scenario trajectories](figures/regional_scenarios.svg)
+
+![Age-structured school-policy scenarios](figures/school_policy.svg)
+
+The panels show new numerical experiments with the regional input tables and the equations described below. The age-structured model includes adult migration. The curves are conditional simulations, not predictions of actual future language use.
+
+| Model | Acquisition rate ρ (yr⁻¹) | Migration | Initial | Year 100 |
+| --- | ---: | --- | ---: | ---: |
+| Regional | 0 | Yes | 1.82% | 1.99% |
+| Regional | 0 | No | 1.82% | 3.59% |
+| Regional | 0.001 | Yes | 1.82% | 11.65% |
+| Regional | 0.001 | No | 1.82% | 17.98% |
+| Regional | 0.01 | Yes | 1.82% | 53.65% |
+| Regional | 0.01 | No | 1.82% | 69.71% |
+| Age-structured | 0.01 | Yes | 1.80% | 12.45% |
+| Age-structured | 0.03 | Yes | 1.80% | 25.19% |
+| Age-structured | 0.11 | Yes | 1.80% | 41.94% |
+
+All scenarios use $\sigma=0.015$ yr⁻¹, $\tau=0.26$, linear acquisition and RK4 with a 0.2-year step. Percentages are population-weighted over the 33 internal regions; the exterior reservoir is excluded. [Trajectory data](results/trajectories.csv) · [Endpoint summary](results/summary.csv).
+
+<details>
+<summary>Additional numerical results</summary>
+
+![Age-specific trajectories](figures/age_groups.svg)
+
+![Analytical SIS equilibrium](figures/sis_bifurcation.svg)
+
+The SIS illustration uses the positive equilibrium branch $I^*/N=1-\mu/(N\beta)$ above the threshold $\beta=\mu/N$ and the zero equilibrium below it.
+
+</details>
+
 ## Mathematical framework
 
 Each region contains non-speakers $M_i$ and bilingual speakers $B_i$. The local acquisition rate is
@@ -48,6 +81,10 @@ Each experiment saves English-labelled SVG scenario curves and a regional CSV ti
 ## Verification
 
 The automated suite checks migration conservation, demographic balance, age transitions, the SIS equilibrium, fourth-order convergence and fixed-exterior integration on the regional inputs. See [data documentation](data/README.md) for table definitions and [historical kernels](reference/README.md) for implementation provenance.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for project citation metadata.
 
 ## Scientific references
 
