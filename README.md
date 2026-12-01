@@ -96,6 +96,16 @@ The spatial panel reports all 33 comarcas on a common scale for a youth acquisit
 
 [Parameter grid](results/phase_grid.csv) · [Exponent sensitivity](results/exponent_sensitivity.csv) · [Mobility eigenvalues](results/mobility_spectrum.csv) · [RK4 errors](results/rk4_convergence.csv) · [Education scenarios](results/education_sensitivity.csv) · [Regional trajectories](results/spatial_trajectories.csv) · [Summary](results/advanced_summary.json).
 
+## Parameter uncertainty experiment
+
+In addition to one-at-a-time parameter sweeps, the following experiment samples acquisition, social transmission, nonlinear exponent and mobility intensity jointly:
+
+```bash
+python -m scripts.uncertainty_analysis --samples 128 --seed 2026 --output runs/uncertainty
+```
+
+It exports all sampled inputs and 100-year endpoints, conditional percentiles, marginal Pearson correlations and scatter plots. The independent uniform ranges are illustrative assumptions, **not fitted probability distributions**. The resulting percentile range describes model sensitivity under these assumptions, not statistical confidence in future language use. The [workflow](.github/workflows/uncertainty.yml) produces downloadable results.
+
 ## Mathematical framework
 
 Each region contains non-speakers $M_i$ and bilingual speakers $B_i$. The local acquisition rate is
